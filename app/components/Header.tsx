@@ -14,8 +14,8 @@ export default function Header() {
   const menuItems = [
     { label: "الرئيسية", href: "/" },
     { label: "الكورسات", href: "/plans" },
-    { label: "التحديات", href: "/courses" },
-    { label: "فرص العمل", href: "/challenges" },
+    { label: "التحديات", href: "/challenges" },
+    { label: "فرص العمل", href: "/chalnges" },
     { label: "تواصل معنا  ", href: "/jobs" },
   ];
 

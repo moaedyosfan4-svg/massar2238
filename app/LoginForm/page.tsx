@@ -105,7 +105,7 @@ export default function LoginForm() {
 
       {/* Submit */}
       <button
-        className="w-full h-12 rounded-full bg-black text-white font-medium hover:opacity-90 hover:shadow-lg active:scale-95 transition duration-200 font-roboto cursor-pointer"
+        className="w-full h-12 rounded-full bg-[#0B132B] text-white font-medium hover:opacity-90 hover:shadow-lg active:scale-95 transition duration-200 font-roboto cursor-pointer"
       >
         تسجيل الدخول
       </button>

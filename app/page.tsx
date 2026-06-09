@@ -38,7 +38,7 @@ export default function HomePage() {
     <main
       dir="rtl"
       className={`font-sans transition-all duration-300 ${
-        pageDark ? "bg-[#0B132B] text-[#E0E1DD]" : "bg-[#f5f4ef] text-[#111]"
+        pageDark ? "bg-[#112B46] text-[#E0E1DD]" : "bg-[#f5f4ef] text-[#111]"
       }`}
     >
       {/* Hero */}
@@ -50,11 +50,11 @@ export default function HomePage() {
         <div className="grid md:grid-cols-2 gap-10 items-center w-full">
 
           <div className="space-y-6 pr-10">
-            <h1 className="text-4xl md:text-5xl font-black leading-[10px] text-[#111]">
+            <h1 className={`text-4xl md:text-5xl font-black leading-[10px] ${darkMode?"text-[#000000]":"text-[#ffffff]"}`}>
               ارسم مسارك نحو
             </h1>
 
-            <h1 className="text-4xl md:text-5xl font-black leading-[60px] text-[#775A19]">
+            <h1 className={`text-4xl md:text-5xl font-black leading-[60px] ${darkMode?"text-[#a37f3b]":"text-[#c69945]"}`}>
               الاحتراف الأكاديمي
             </h1>
 
@@ -91,7 +91,12 @@ export default function HomePage() {
       </section>
 
       {/* Why Us */}
-      <section className="px-6 md:px-16 py-16">
+      <section
+  className={`px-6 md:px-16 py-16 ${
+    pageDark ? "bg-[#0B132B]" : "bg-[#f5f4ef]"
+  }`}
+>
+ 
 
         <h2 className={`text-3xl font-bold text-center mb-2 ${
           pageDark ? "text-[#E0E1DD]" : "text-[#111]"
@@ -112,7 +117,9 @@ export default function HomePage() {
             hover:shadow-2xl hover:border-b-6 hover:border-[#c69945]
             ${pageDark ? "bg-[#0d2446]" : "bg-white"}`}>
 
-            <FaBookOpen className="mx-auto text-4xl text-[#c69945]" />
+            <FaBookOpen className={`mx-auto text-4xl   ${
+              pageDark ? "  text-[#f1b74b]" : " text-[#c69945]"
+         }`}  />
 
             <h3 className="text-xl font-bold mt-5 mb-3 text-[#c69945]">
               مسارات مخصصة
@@ -129,7 +136,9 @@ export default function HomePage() {
             hover:shadow-2xl hover:border-b-6 hover:border-[#c69945]
             ${pageDark ? "bg-[#0d2446]" : "bg-white"}`}>
 
-            <FaUsers className="mx-auto text-4xl text-[#c69945]" />
+            <FaUsers className={`mx-auto text-4xl   ${
+              pageDark ? "  text-[#f1b74b]" : " text-[#c69945]"
+         }`} />
 
             <h3 className="text-xl font-bold mt-5 mb-3 text-[#c69945]">
               تحديات محفزة
@@ -145,7 +154,9 @@ export default function HomePage() {
             hover:shadow-2xl hover:border-b-6 hover:border-[#c69945]
             ${pageDark ? "bg-[#0d2446]" : "bg-white"}`}>
 
-            <FaCertificate className="mx-auto text-4xl text-[#c69945]" />
+            <FaCertificate className={`mx-auto text-4xl   ${
+              pageDark ? " text-[#f1b74b]" : " text-[#c69945]"
+         }`} />
 
             <h3 className="text-xl font-bold mt-5 mb-3 text-[#c69945]">
               شهادات معتمدة
@@ -159,7 +170,7 @@ export default function HomePage() {
         </div>
       </section>
                {/* Courses */}
-      <section className="px-4 md:px-16 py-16">
+      <section className={`px-4 md:px-16 py-16 ${darkMode?"bg-[#f5f4ef]":"bg-[#0B132B]"}`}>
 
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10">
 
@@ -204,12 +215,12 @@ export default function HomePage() {
                 <div className="flex items-center justify-between mb-3">
                   <span className={pageDark ? "text-[#cfcfcf]" : "text-[#666]"}>مدة الدورة</span>
 
-                  <span className="text-black text-base font-extrabold group-hover:text-[#d4af37] transition-all duration-500">
+                  <span className= {`${pageDark ? "text-[#d4af37]" : "text-[#080000]"} text-base font-extrabold group-hover:text-[#d4af37] transition-all duration-500`}>
                     32 ساعة
                   </span>
                 </div>
 
-                <h2 className="text-[22px] leading-[38px] font-black text-black mb-3 group-hover:text-[#d4af37] transition-all duration-500">
+                <h2 className={`text-[22px] leading-[38px] ${pageDark ? "text-[#d4af37]" : "text-[#080000]"} font-black  mb-3 group-hover:text-[#d4af37] transition-all duration-500"`}>
                   {course.title}
                 </h2>
 
@@ -230,7 +241,8 @@ export default function HomePage() {
         </div>
       </section>
       {/* Stats */}
-      <section ref={ref} className="bg-[#ffffff] mx-5 py-20 px-6 md:px-10 mt-10 border-b-6 border-t-2 border-l-2 border-r-2 border-[#f3b33b] rounded-xl ">
+      <div className={`${darkMode?"bg-[#f5f4ef]":"bg-[#0B132B]"}`}>
+      <section ref={ref} className={`${darkMode? "bg-[#ffffff]":"bg-[#112B46]"}  mx-5 py-20 px-6 md:px-10  border-b-6 border-t-2 border-l-2 border-r-2 border-[#f3b33b] rounded-xl `}>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 text-center ">
 
@@ -264,13 +276,14 @@ export default function HomePage() {
 
         </div>
       </section>
-
+      </div>
    
 
       {/* CTA */}
-      <section className="px-4 md:px-16 py-20">
+      
+        <section className={`px-4 md:px-16 py-20 ${darkMode?"bg-[#f5f4ef]":"bg-[#0B132B]"}`}>
 
-        <div className="bg-gradient-to-l from-[#fed58885] to-[#f8c15cc4] rounded-3xl p-6 md:p-10 text-center text-white border-4 border-[#c69945] w-full">
+        <div className={`  ${pageDark ? " bg-[#f1ce8f]" : "bg-[#FED48838]"}  rounded-3xl p-6 md:p-10 text-center text-white border-4 border-[#c69945] w-full`}>
 
           <h2 className="text-2xl md:text-4xl text-[#112B46] font-bold mb-6 leading-[50px]">
             هل أنت مستعد لبدء رحلتك؟
@@ -281,7 +294,7 @@ export default function HomePage() {
             في أي مسار تختار. انضم للنخبة اليوم.
           </p>
 
-          <button className="cursor-pointer bg-[#c69945] text-white px-6 md:px-8 py-3 rounded-xl text-base font-bold hover:opacity-90 active:scale-[0.98] transition-transform duration-100">
+          <button className={`  ${pageDark ? " bg-[#112B46]  " : "bg-[#c69945]"} cursor-pointer text-white px-6 md:px-8 py-3 rounded-xl text-base font-bold hover:opacity-90 active:scale-[0.98] transition-transform duration-100`}>
             أنشئ حسابك المجاني
           </button>
 
