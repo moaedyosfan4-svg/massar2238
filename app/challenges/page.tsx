@@ -70,7 +70,7 @@ export default function Challenges() {
             <input
               type="text"
               placeholder="ابحث عن التحدي"
-              className="w-72 pr-3 pl-10 py-2 rounded-full border border-[#C5A059] focus:outline-none focus:border-[#fba80e]"
+              className="w-full  pr-3 pl-10 py-2  rounded-full border border-[#C5A059] focus:outline-none focus:border-[#fba80e]"
             />
           </div>
         </div>

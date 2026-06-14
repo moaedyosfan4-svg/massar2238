@@ -9,6 +9,7 @@ import { IoLocationOutline } from "react-icons/io5";
 import { MdOutlineLocalPhone } from "react-icons/md";
 import { MdOutlineMailOutline } from "react-icons/md";
 import { IoIosArrowBack } from "react-icons/io";
+import { IoPersonOutline } from "react-icons/io5";
 
 export default function Footer(){
     return( <div>
@@ -140,6 +141,7 @@ export default function Footer(){
             msar@adres.com
           </a>
         </div>
+   
 
       </div>
     </div>

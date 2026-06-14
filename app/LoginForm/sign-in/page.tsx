@@ -61,7 +61,7 @@ export default function RegisterPage() {
     <div className="relative">
      <input
      required
-     type="email"
+     type="name"
       placeholder="الاسم الثلاثي الكامل"
       className=" w-full h-12 px-4 pr-10 border border-black rounded-lg outline-none focus:border-amber-500 focus:ring-2 focus:ring-[#e7b964]
       input:-webkit-autofill,
@@ -153,7 +153,7 @@ input:-webkit-autofill:active {
       <div className="relative">
             <input
      required
-     type="email"
+     type="password"
       placeholder="Password"
       className=" w-full h-12 px-4 pr-10 border border-black rounded-lg outline-none focus:border-amber-500 focus:ring-2 focus:ring-[#e7b964]
       input:-webkit-autofill,
@@ -179,7 +179,7 @@ input:-webkit-autofill:active {
       <div className="relative">
           <input
      required
-     type="email"
+     type="password"
       placeholder="Password"
       className="w-full h-12 px-4 pr-10 border border-black rounded-lg outline-none focus:border-amber-500 focus:ring-2 focus:ring-[#e7b964]
       input:-webkit-autofill,
@@ -259,8 +259,7 @@ input:-webkit-autofill:active {
         </button>
       </div>
 
-
-</form>
+        </form>
             <div className="mt-8 text-sm text-gray-500 text-center">
               لديك حساب بالفعل؟{" "}
               <Link

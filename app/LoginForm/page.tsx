@@ -149,7 +149,9 @@ export default function LoginForm() {
           إنشاء حساب
         </Link>
       </p>
+
       </div>
+     <Link href="/LoginForm/Dashbord/Dashbord"> <button>Dashbord</button></Link>
     </div>
   );
 }

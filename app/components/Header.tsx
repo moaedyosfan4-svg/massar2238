@@ -16,7 +16,7 @@ export default function Header() {
     { label: "الكورسات", href: "/plans" },
     { label: "التحديات", href: "/challenges" },
     { label: "فرص العمل", href: "/chalnges" },
-    { label: "تواصل معنا  ", href: "/jobs" },
+    { label: "تواصل معنا  ", href: "/counectUs" },
   ];
 
   return (
@@ -143,15 +143,17 @@ export default function Header() {
         </button>
 
         {/* LOGIN */}
+        <Link href="/LoginForm"> 
         <button
-          className={`h-[38px] w-[90px] rounded-[10px] border-2 text-[14px] font-bold transition-all duration-300 hover:-translate-y-1 md:h-[45px] md:w-[110px] md:text-base ${
+          className={`h-[38px] w-[90px] cursor-pointer rounded-[10px] border-2 text-[14px] font-bold transition-all duration-300 hover:-translate-y-1 md:h-[45px] md:w-[110px] md:text-base ${
             darkMode
               ? "border-[#0B132B] bg-[#E0E1DD] text-[#0B132B]"
               : "border-[#E0E1DD] bg-[#0B132B] text-[#E0E1DD]"
           }`}
         >
-       <Link href="/LoginForm"> تسجيل الدخول</Link>  
-        </button>
+      تسجيل الدخول  
+        </button> 
+        </Link>
       </div>
 
       {/* MOBILE MENU */}
