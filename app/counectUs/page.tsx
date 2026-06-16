@@ -1,13 +1,13 @@
 "use client";
-
+import { MdKeyboardArrowDown } from "react-icons/md";
+import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { useState } from "react";
 import {
   Mail,
   Phone,
   MapPin,
   Send,
-  Plus,
-  Minus,
+ 
 } from "lucide-react";
 
 const faqs = [
@@ -134,7 +134,7 @@ export default function ContactPage() {
                       <label className="block mr-1 text-xs font-bold text-slate-600">الاسم الكامل</label>
                       <input
                         type="text"
-                        placeholder="جون دو"
+                        placeholder="الاسم الثلاثي"
                         className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm outline-none transition focus:border-[#c69945] focus:bg-white focus:ring-4 focus:ring-[#c69945]/10"
                       />
                     </div>
@@ -143,7 +143,7 @@ export default function ContactPage() {
                       <label className="block mr-1 text-xs font-bold text-slate-600">البريد الإلكتروني</label>
                       <input
                         type="email"
-                        placeholder="example@domain.com"
+                        placeholder="example@gmail.com"
                         className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-left outline-none transition focus:border-[#c69945] focus:bg-white focus:ring-4 focus:ring-[#c69945]/10"
                         dir="ltr"
                       />
@@ -217,9 +217,9 @@ export default function ContactPage() {
                     <span>{faq.question}</span>
 
                     {openFaq === index ? (
-                      <Minus size={18} className="text-[#c69945]" />
+                      <MdKeyboardArrowDown size={20} className="text-[#c69945]" />
                     ) : (
-                      <Plus size={18} className="text-[#c69945]" />
+                      <MdOutlineKeyboardArrowUp size={18} className="text-[#c69945]" />
                     )}
                   </button>
 

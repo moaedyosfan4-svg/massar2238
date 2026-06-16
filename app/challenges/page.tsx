@@ -1,6 +1,8 @@
+"use client";
 import { Search } from "lucide-react";
-
+import { useAppContext } from "@/app/context/context";
 export default function Challenges() {
+   
   const challenges = [
     {
       title: "UI UX App",
@@ -42,11 +44,11 @@ export default function Challenges() {
     "UI/UX",
     "React",
   ];
-
+const { darkMode } = useAppContext();
   return (
     <main
       dir="ltr"
-      className="min-h-screen bg-[#F6F4F0] text-[#0B1232]"
+      className={`min-h-screen ${darkMode?"bg-[#F6F4F0] text-[#0B1232]":"bg-[#0c233b] "} `}
     >
       {/* Filters & Search */}
       <section className="container mt-16 mx-auto px-20">
@@ -55,7 +57,7 @@ export default function Challenges() {
             {categories.map((item) => (
               <button
                 key={item}
-                className="px-4 py-2 rounded-full border border-[#C5A059] text-[#0B1232] hover:bg-[#C5A059] hover:text-white transition-all duration-300 cursor-pointer"
+                className={`px-4 py-2 rounded-full border ${darkMode?" border-[#0B1232] text-[#142058de] hover:bg-[#0b132bd3] hover:text-white ":"border-[#C5A059] text-[#0B1232] hover:bg-[#C5A059] hover:text-white"} transition-all duration-300 cursor-pointer`}
               >
                 {item}
               </button>
@@ -70,7 +72,7 @@ export default function Challenges() {
             <input
               type="text"
               placeholder="ابحث عن التحدي"
-              className="w-full  pr-3 pl-10 py-2  rounded-full border border-[#C5A059] focus:outline-none focus:border-[#fba80e]"
+              className={`w-full ${darkMode?"focus:border-[#2740ad] border-2":"focus:border-[#fba80e] border-2 border-[#C5A059]"}  pr-3 pl-10 py-2  rounded-full  focus:outline-none `}
             />
           </div>
         </div>
@@ -79,11 +81,11 @@ export default function Challenges() {
       {/* Challenges */}
       <section className="container mx-auto px-6 py-20">
         <div className="text-center mb-14">
-          <h2 className="text-4xl font-bold text-[#0B1232]">
+          <h2 className={`text-4xl font-bold ${darkMode?"text-[#0B1232]":"text-[#e2b156]"} `}>
             تحديات مميزة هذا الأسبوع
           </h2>
 
-          <p className="mt-3 font-bold text-[#0B1232]/70">
+          <p className={`mt-3 font-bold  ${darkMode?"text-[#0B1232]/70":"text-[#ffffff]"} `}>
             اختر التحدي المناسب وابدأ رحلة التعلم
           </p>
         </div>
@@ -150,11 +152,11 @@ export default function Challenges() {
 <section dir="rtl" className="py-24 overflow-hidden">
   <div className="container mx-auto px-6">
     <div className="text-center mb-20">
-      <h2 className="text-5xl font-bold text-[#0B1232]">
+      <h2 className={`text-5xl font-bold ${darkMode?"text-[#0B1232] ":"text-[#ffffff] "}`}>
         كيف تبني <span className="text-[#C5A059]">خبرتك</span> معنا؟
       </h2>
 
-      <p className="mt-4  text-[#0B1232]/70 text-lg">
+      <p className={`mt-4 ${darkMode?"text-[#0B1232] ":"text-[#ffffff] "}  text-lg`}>
         طريقك الواضح من التعلم النظري إلى الإنجاز العملي الموثق
       </p>
     </div>
@@ -223,16 +225,21 @@ export default function Challenges() {
 
         <h3
           className={`mt-8 text-2xl  font-bold transition-colors duration-300
-          ${
-            item.number === 4
-              ? "text-[#C5A059] "
-              : "text-[#0B1232] group-hover:text-[#C5A059]"
-          }`}
+        ${
+    item.number === 4
+      ? darkMode
+        ?"text-[#C5A059]" 
+        : "text-[#C5A059]"
+      : darkMode
+        ? "text-[#212024]"
+        : "text-[#ffffff]  "
+  }
+            group-hover:text-[#C5A059]`}
         >
           {item.title}
         </h3>
 
-        <p className="mt-3 text-[#0B1232]/70 leading-7 max-w-xs mx-auto">
+        <p className={`mt-3 ${darkMode?"text-[#0B1232]/70":"text-[#c4c4c4]"}  leading-7 max-w-xs mx-auto`}>
           {item.desc}
         </p>
       </div>
@@ -244,7 +251,7 @@ export default function Challenges() {
 {/* CTA */}
 <section className="py-24">
   <div className="container mx-auto px-6">
-    <div className="group max-w-4xl mx-auto bg-white border-2 border-[#C5A059] shadow-xl rounded-3xl p-12 text-center transition-all duration-500 hover:bg-[#0B1232] hover:ring-1 hover:ring-[#C5A059] hover:shadow-2xl hover:-translate-y-2 cursor-pointer">
+    <div className={`group max-w-4xl mx-auto ${darkMode?"bg-white/90":"bg-[#e4e3e3]"} border-2 border-[#C5A059] shadow-xl rounded-3xl p-12 text-center transition-all duration-500 hover:bg-[#0B1232] hover:ring-1 hover:ring-[#C5A059] hover:shadow-2xl hover:-translate-y-2 cursor-pointer`}>
 
       <h2 className="text-4xl font-bold text-[#0B1232] group-hover:text-white transition-colors duration-500">
         مستعد لتحدي <span className="text-[#C5A059]">نفسك؟</span>

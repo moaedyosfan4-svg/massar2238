@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, forwardRef } from "react";
-
+import { useAppContext } from "@/app/context/context";
 const courses = [
   {
     id: 1,
@@ -90,7 +90,7 @@ const filters = [
 
 const PlansPage = forwardRef<HTMLDivElement>((props, ref) => {
   const [filter, setFilter] = useState("all");
-
+ const { darkMode } = useAppContext();
   const filteredCourses =
     filter === "all" ? courses : courses.filter((c) => c.type === filter);
 
@@ -98,33 +98,36 @@ const PlansPage = forwardRef<HTMLDivElement>((props, ref) => {
     <div
       ref={ref}
       dir="rtl"
-      className="min-h-screen bg-gradient-to-b from-[#F7F5F1] to-[#ECE9E3] px-6 py-14"
+      className={`min-h-screen ${darkMode?"bg-gradient-to-b  from-[#F7F5F1] to-[#ECE9E3]":"bg-gradient-to-b  bg-[#0c233b] bg-[#112B46]"}    px-6 py-14`}
     >
       {/* Header */}
       <div className="text-center mb-10">
-        <h1 className="text-4xl font-extrabold text-[#0B132B]">
+        <h1 className={`text-4xl font-extrabold ${darkMode?"text-[#0B132B]":"text-[#ebb551]"} `}>
           اختر مسارك التقني
         </h1>
-        <p className="mt-3 text-gray-600 max-w-2xl mx-auto">
+        <p className={`mt-3 text-gray-600 ${darkMode?"text-gray-600 ":"text-white"} max-w-2xl mx-auto`}>
           تجربة تعليمية مصممة بأسلوب بصري احترافي يليق بالمستقبل.
         </p>
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap justify-center gap-3 mb-10">
+      <div className="flex flex-wrap  justify-center gap-3 mb-10">
         {filters.map((f) => (
-          <button
-            key={f.key}
-            onClick={() => setFilter(f.key)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border
-              ${
-                filter === f.key
-                  ? "bg-[#0B132B] text-white"
-                  : "bg-white text-gray-700 hover:bg-gray-100"
-              }`}
-          >
-            {f.label}
-          </button>
+        <button
+  key={f.key}
+  onClick={() => setFilter(f.key)}
+  className={`cursor-pointer px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border ${
+    filter === f.key
+      ? darkMode
+        ?"bg-[#0B132B] text-white border-[#0B132B]" 
+        : "bg-[#ebb551] text-[#0B132B] border-[#c59843]"
+      : darkMode
+        ? "bg-white text-gray-700 border-[#05203a] hover:bg-gray-100"
+        : "bg-[#242424a2] text-white border-[#c59843b0] hover:bg-[#05203a]"
+  }`}
+>
+  {f.label}
+</button>
         ))}
       </div>
 
@@ -133,7 +136,7 @@ const PlansPage = forwardRef<HTMLDivElement>((props, ref) => {
         {filteredCourses.map((course) => (
           <div
             key={course.id}
-            className="group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-100 border border-gray-300"
+            className={`group ${darkMode?"border-[#d6c9c9] border-2":"border-[#ebb551] border-2"} bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-100 `}
           >
             {/* Image Container with Overflow Hidden */}
             <div className="relative h-44 w-full overflow-hidden">
@@ -146,7 +149,7 @@ const PlansPage = forwardRef<HTMLDivElement>((props, ref) => {
               />
 
               {/* Category Badge */}
-              <div className="absolute top-3 right-3 bg-[#0B132B]/90 text-white text-xs px-3 py-1 rounded-full z-10">
+              <div className={`absolute top-3 right-3 ${darkMode?"bg-[#0B132B]/90  text-white ":"bg-[#f5b235d2]  text-[#13161f]"}  text-xs px-3 py-1 rounded-full z-10`}>
                 {filters.find((f) => f.key === course.type)?.label}
               </div>
             </div>
@@ -200,7 +203,7 @@ const PlansPage = forwardRef<HTMLDivElement>((props, ref) => {
               <div className="p-5 pt-0">
                 <div className="flex items-center justify-between pt-4 border-t border-gray-100">
                   {/* زر سجل الآن الفخم مع الأنيميشن والمؤشر التفاعلي */}
-                  <button className="group/btn relative flex items-center gap-2 bg-black text-white text-sm font-bold px-6 py-2.5 rounded-full transition-all duration-300 ease-out cursor-pointer hover:bg-[#0B132B] hover:pl-5 hover:pr-7 hover:scale-[1.03] active:scale-[0.97] shadow-sm hover:shadow-xl hover:shadow-[#0B132B]/20">
+                  <button className={`group/btn relative flex items-center  ${darkMode?"hover:bg-[#0B132B]  bg-black":"hover:bg-[#ac7e2b]  bg-[#070b1a] "} gap-2 text-white text-sm font-bold px-6 py-2.5 rounded-full transition-all duration-300 ease-out cursor-pointer   hover:pl-5 hover:pr-7 hover:scale-[1.03] active:scale-[0.97] shadow-sm hover:shadow-xl hover:shadow-[#0B132B]/20`}>
                     {/* سهم تفاعلي ينزلق ويظهر بسلاسة عند تمرير الماوس */}
                     <span className="order-last transform transition-all duration-300 -translate-x-1 opacity-0 group-hover/btn:translate-x-0 group-hover/btn:opacity-100">
                       <svg 
@@ -218,10 +221,10 @@ const PlansPage = forwardRef<HTMLDivElement>((props, ref) => {
 
                   {/* قسم عرض السعر */}
                   <div className="flex items-baseline gap-0.5">
-                    <span className="text-2xl font-black text-[#0B132B]">
+                    <span className={`text-2xl font-black ${darkMode?"text-[#0B132B]":"text-[#ac7e2b]"} `}>
                       {course.price}
                     </span>
-                    <span className="text-xl font-bold text-gray-500">$</span>
+                    <span className={`text-xl font-bold ${darkMode?"text-gray-500":"text-[#a5854a] "}  `}>$</span>
                   </div>
                 </div>
               </div>

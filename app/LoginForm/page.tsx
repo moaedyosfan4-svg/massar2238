@@ -4,9 +4,11 @@ import { Eye, Lock, Mail } from "lucide-react";
 import Image from "next/image";
 import logo from "../masar-logo.png";
 import { FaFacebookF } from "react-icons/fa6";
+import { useAppContext } from "@/app/context/context";
 export default function LoginForm() {
+   const { darkMode } = useAppContext();
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100 p-4">
+    <div className={`min-h-screen flex flex-col items-center justify-center ${darkMode ? "bg-gray-100" : "bg-[#0c233b]"} p-4`}>
       {/* Logo and Title - Outside the white box */}
       <div className="text-center mb-8">
         <div className="flex justify-center mb-4">
@@ -26,16 +28,16 @@ export default function LoginForm() {
       {/* Login Form Box */}
       <div
         dir="rtl"
-        className="w-full max-w-md bg-white rounded-2xl shadow-sm p-8 font-roboto"
+        className={`w-full max-w-md   rounded-2xl shadow-sm p-8 font-roboto ${darkMode? "border-white border-1 bg-white ": "border-[#ebb551] border-2 bg-[#ffffffec]"}`}
       >
         {/* Heading */}
         <div className="mb-6 text-right">
-          <h2 className="text-2xl font-bold text-gray-900 font-roboto">
+          <h2 className={`text-2xl font-bold ${darkMode? " text-gray-900 ": " text-[#e2b156]"}  font-roboto`}>
             تسجيل الدخول
           </h2>
 
-          <p className="text-sm text-gray-600 mt-2 font-roboto font-bold">
-            أهلا بك مجددا، يرجى إدخال بياناتك للمتابعة
+          <p className={`text-sm  mt-2  ${darkMode? " text-gray-600 ": " text-[#000000]"} font-roboto font-bold`}>
+            أهلا بك ، يرجى إدخال بياناتك للمتابعة
           </p>
       </div>
 
@@ -54,7 +56,7 @@ export default function LoginForm() {
           <input
             type="email"
             placeholder="example@masar.com"
-            className="w-full h-12 rounded-xl border border-gray-200 bg-gray-50 px-4 pl-10 outline-none focus:ring-2 focus:ring-amber-500 font-roboto"
+            className={`w-full h-12 rounded-xl border border-gray-200 ${darkMode?"focus:ring-amber-500":"focus:ring-blue-900"} bg-gray-50 px-4 pl-10 outline-none focus:ring-2  font-roboto`}
           />
         </div>
       </div>
@@ -79,7 +81,7 @@ export default function LoginForm() {
           <input
             type="password"
             placeholder="••••••••"
-            className="w-full h-12 rounded-xl border border-gray-200 bg-gray-50 px-10 outline-none focus:ring-2 focus:ring-amber-500 font-roboto"
+            className={`w-full h-12 rounded-xl border ${darkMode?"   focus:ring-amber-500  ":"   focus:ring-blue-950 "}px-10 bg-gray-50 outline-none focus:ring-2 font-roboto border-gray-200 `}
           />
         </div>
       </div>
@@ -89,7 +91,7 @@ export default function LoginForm() {
         <a
           href="#"
           className="font-roboto font-semibold hover:opacity-80 transition"
-          style={{ color: "#C5A059" }}
+          style={{ color: "#e2b35c" }}
         >
           نسيت كلمة المرور؟
         </a>
@@ -105,7 +107,7 @@ export default function LoginForm() {
 
       {/* Submit */}
       <button
-        className="w-full h-12 rounded-full bg-[#0B132B] text-white font-medium hover:opacity-90 hover:shadow-lg active:scale-95 transition duration-200 font-roboto cursor-pointer"
+        className={`w-full h-12 rounded-full ${darkMode? " bg-[#0B132B] text-white ": " bg-[#e2b156] text-[#000] "}  text-xl  font-medium hover:opacity-90 hover:shadow-lg active:scale-95 transition duration-200 font-roboto cursor-pointer`}
       >
         تسجيل الدخول
       </button>
@@ -143,8 +145,8 @@ export default function LoginForm() {
         ليس لديك حساب؟{" "}
         <Link
           href="/LoginForm/sign-in"
-          className="font-bold text-base font-roboto hover:opacity-80 transition duration-200 cursor-pointer"
-          style={{ color: "#C5A059" }}
+          className={`font-bold text-base ${darkMode?"text-[#C5A059]":"text-gray-900"} font-roboto hover:opacity-80 transition duration-200 cursor-pointer`}
+           
         >
           إنشاء حساب
         </Link>
